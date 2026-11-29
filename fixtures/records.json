@@ -1,0 +1,145 @@
+{
+  "clocks": {
+    "E": {
+      "drift": [
+        0.9,
+        1.1
+      ]
+    },
+    "P": {
+      "drift": [
+        0.98,
+        1.02
+      ]
+    },
+    "S": {
+      "drift": [
+        0.99,
+        1.01
+      ]
+    }
+  },
+  "pulses": [
+    {
+      "id": "Q0",
+      "label": "r",
+      "ref": [
+        8,
+        8
+      ]
+    },
+    {
+      "id": "Q1",
+      "label": "r",
+      "ref": [
+        10,
+        10
+      ]
+    },
+    {
+      "id": "Q2",
+      "label": "s",
+      "ref": [
+        15,
+        15
+      ]
+    }
+  ],
+  "events": [
+    {
+      "node": "E",
+      "boot": 1,
+      "kind": "seen",
+      "ticks": 7,
+      "label": "r",
+      "lag": [
+        0,
+        2
+      ]
+    },
+    {
+      "node": "P",
+      "boot": 2,
+      "kind": "drop",
+      "ticks": 3
+    },
+    {
+      "node": "E",
+      "boot": 1,
+      "kind": "silent",
+      "ticks": 9
+    },
+    {
+      "node": "E",
+      "boot": 2,
+      "kind": "seen",
+      "ticks": 2,
+      "label": "r",
+      "lag": [
+        0,
+        2
+      ]
+    },
+    {
+      "node": "P",
+      "boot": 2,
+      "kind": "seen",
+      "ticks": 3,
+      "label": "r",
+      "lag": [
+        0,
+        1
+      ]
+    }
+  ],
+  "later": [
+    {
+      "node": "E",
+      "boot": 1,
+      "kind": "seen",
+      "ticks": 14,
+      "source": "Q2",
+      "lag": [
+        0,
+        1
+      ]
+    },
+    {
+      "node": "P",
+      "boot": 2,
+      "kind": "seen",
+      "ticks": 8,
+      "source": "Q2",
+      "lag": [
+        0,
+        1
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "shared-qp",
+      "nodes": [
+        "E",
+        "P"
+      ],
+      "canIdentifySource": true,
+      "cost": 2
+    },
+    {
+      "id": "sync-p",
+      "nodes": [
+        "P"
+      ],
+      "canIdentifySource": true,
+      "cost": 1
+    }
+  ],
+  "budget": 2,
+  "questions": [
+    [
+      "E:1:silent",
+      "P:2:drop"
+    ]
+  ]
+}
