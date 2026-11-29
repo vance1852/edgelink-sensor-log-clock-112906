@@ -61,7 +61,7 @@
       "node": "P",
       "boot": 2,
       "kind": "drop",
-      "ticks": 3
+      "ticks": 5
     },
     {
       "node": "E",
@@ -119,18 +119,20 @@
   "opportunities": [
     {
       "id": "shared-qp",
-      "nodes": [
-        "E",
-        "P"
+      "boots": [
+        "E:1",
+        "P:2"
       ],
+      "source": "Q2",
       "canIdentifySource": true,
       "cost": 2
     },
     {
       "id": "sync-p",
-      "nodes": [
-        "P"
+      "boots": [
+        "P:2"
       ],
+      "source": "Q2",
       "canIdentifySource": true,
       "cost": 1
     }
